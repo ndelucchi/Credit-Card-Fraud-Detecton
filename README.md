@@ -1,4 +1,4 @@
-# Project Title: Credit Card Fraud Detection
+# Credit Card Fraud Detection
 
 ## The Problem
 This project focuses on building a robust classification model to identify fraudulent credit crad transactions in a large, highly imbalanced dataset. The primary objective is to minimize False Negatives (FN)—cases where actual fraud is missed—as these represent direct financial losses for credit card firms.
