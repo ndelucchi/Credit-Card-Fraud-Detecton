@@ -5,11 +5,11 @@ This project focuses on building a robust classification model to identify fraud
 
 **Key Goals:**
 
-**Maximize the F2-Score:** The evaluation metric I've selected for evaluation these models is the F-beta score with β=2 (F2-score), which heavily weights Recall over Precision (F2 prioritizes FN reduction). It is used when minimizing false negatives is more important than minimizing false positives, such as detecting fraud, where missing a positive case (a false negative) can be more detrimental than misclassifying a negative case as positive.
+* **Maximize the F2-Score:** The evaluation metric I've selected for evaluation these models is the F-beta score with β=2 (F2-score), which heavily weights Recall over Precision (F2 prioritizes FN reduction). It is used when minimizing false negatives is more important than minimizing false positives, such as detecting fraud, where missing a positive case (a false negative) can be more detrimental than misclassifying a negative case as positive.
 
-**Robustness:** Implement sophisticated techniques (like Stratified Cross-Validation and intelligent resampling) to ensure model performance generalizes to unseen, imbalanced data.
+* **Robustness:** Implement sophisticated techniques (like Stratified Cross-Validation and intelligent resampling) to ensure model performance generalizes to unseen, imbalanced data.
 
-**Efficiency:** I used optimized models and efficient hyperparameter tuning method to manage training time.
+* **Efficiency:** I used optimized models and efficient hyperparameter tuning method to manage training time.
 
 ## Data
 - **Source**: [Credit Card Fraud Dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
