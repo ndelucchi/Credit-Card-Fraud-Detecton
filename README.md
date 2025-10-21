@@ -112,5 +112,6 @@ The project requires the following libraries indicated in the requirements.txt f
 **Execution**
 The final model can be evaluated using the following steps:
 * Load the best tuned ExtraTrees Calssifier pipeline object.
-* Call pipeline.predict_proba(X_new)[:, 1] to get raw probabilities.
-* Apply the determined Optimal Threshold (t∗) to the probabilities to get final predictions.
+* Prepare X_new in the same fashion as in feature_engineering.py
+* Call pipeline.predict(X_new) to get y_pred.
+
