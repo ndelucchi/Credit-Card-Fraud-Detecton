@@ -1,29 +1,5 @@
 # Project Title: Credit Card Fraud Detection
 
-## The Problem
-This project focuses on building a robust classification model to identify fraudulent credit crad transactions in a large, highly imbalanced dataset. The primary objective is to minimize False Negatives (FN)—cases where actual fraud is missed—as these represent direct financial losses for credit card firms.
-
-## Data
-- **Source**: [Credit Card Fraud Dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
-- **Size**: ~ 285k anonymized transations, highly unbalanced dataset
-- **Features**: It contains only numerical input variables which are the result of a PCA transformation.
-    - Features V1, V2, … V28 are the principal components obtained with PCA, the only features which have not been transformed with PCA are 'Time' and 'Amount'. 
-    - Feature 'Time' contains the seconds elapsed between each transaction and the first transaction in the dataset. 
-    - The feature 'Amount' is the transaction Amount, this feature can be used for example-dependant cost-sensitive learning. 
-    - Feature 'Class' is the response variable and it takes value 1 in case of fraud and 0 otherwise.
-
-## Methodology
-1. **Feature Engineering**: The anonymized nature of the data complicates the ability to perform logical or intentional feature engineering. That being said, I have 
-2. **Adressing Class Imbalance**: Due to severe class imbalance, I explored resampling and class weights to enhance model peroformance.
-3. **Model Selection**: Compared 11 algorithms, selected XGBoost
-4. **Model Evaluation**: I implemented a stratified 5-fold cross-validation to maintain class representation and ensure robust model evaluation.
-
-## 📈 Results
-- **Model Performance**: RMSE = $58,000 (8.5% of mean price)
-- **Business Impact**: $22,000 annual value per investor
-- **Key Insight**: Location > Size for price prediction
-
-# Credit Card Fraud Detection Project
 ## Project Overview
 This project focuses on building a robust classification model to identify fraudulent transactions in a large, highly imbalanced dataset. The primary objective is to minimize False Negatives (FN)—cases where actual fraud is missed—as these represent direct financial losses for credit card firms.
 
@@ -34,6 +10,15 @@ This project focuses on building a robust classification model to identify fraud
 **Robustness:** Implement sophisticated techniques (like Stratified Cross-Validation and intelligent resampling) to ensure model performance generalizes to unseen, imbalanced data.
 
 **Efficiency:** I used optimized models and efficient hyperparameter tuning method to manage training time.
+
+## Data
+- **Source**: [Credit Card Fraud Dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+- **Size**: ~ 285k anonymized transations, highly unbalanced dataset
+- **Features**: It contains only numerical input variables which are the result of a PCA transformation.
+    - Features V1, V2, … V28 are the principal components obtained with PCA, the only features which have not been transformed with PCA are 'Time' and 'Amount'. 
+    - Feature 'Time' contains the seconds elapsed between each transaction and the first transaction in the dataset. 
+    - The feature 'Amount' is the transaction Amount, this feature can be used for example-dependant cost-sensitive learning. 
+    - Feature 'Class' is the response variable and it takes value 1 in case of fraud and 0 otherwise.
 
 ## Methodology & Pipeline
 The most successful approach involved a robust pipeline that addresses the severe class imbalance (typically less than 0.2% fraud rate).
@@ -97,12 +82,23 @@ Ultimately, the <u>**Extra Trees Classifer using the class weights method**</u> 
 
 ### Interpretation
 
+#### Baseline model (Logistic Regression with class weights)
+* **F2-Score [0.784413]**
+* **PR-AUC [0.014422]**
+* **MCC [0.793597]**
+* **Recall (Sensitivity) [0.779228]:** The percentage of actual fraud cases the model correctly caught.
+* **Precision [0.810301]:** The percentage of the model's "fraud" alerts that were correct.
+
+#### Selected model (tuned ExtraTrees Classifier with class weights)
+
 * **F2-Score [0.872690]**
 * **Optimal Threshold (t∗) to maxiimize F2 [0.26000]**
-* **AUPRC [0.878418]**
+* **PR-AUC [0.878418]**
 * **MCC [0.881549]**
 * **Recall (Sensitivity) [0.816327]:** The percentage of actual fraud cases the model correctly caught.
 * **Precision [0.952381]:** The percentage of the model's "fraud" alerts that were correct.
+
+The selected model outperforms the baseline model in every metric, inparticular with regards to the PR-AUC.
 
 ## Environment and Execution
 
