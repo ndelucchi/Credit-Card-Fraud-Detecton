@@ -1,0 +1,21 @@
+# folders
+data/
+models/
+results/
+catboost_info/
+__pycache__/
+
+# senstive files
+*.key
+*.pem
+*.env
+
+# file specific
+nueral_network.py
+wrapper_class_isolation_forest_model.py
+wrapper_calls_weight_model.py
+resampling methods.py
+
+# file type specific
+*.ipynb_checkpoints
+*.DS_Store
